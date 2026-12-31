@@ -1,4 +1,4 @@
-# Bodycam Shooter (Web FPS)
+# Bodycam Shooter fan base game (Web FPS)
 
 A browser-based first-person tactical shooter built with HTML5, CSS, and JavaScript.
 
