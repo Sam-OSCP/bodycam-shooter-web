@@ -27,6 +27,8 @@ body.touch #st{left:12px;bottom:6px;font-size:13px}
 body.touch #rec{font-size:11px;top:8px;right:10px}
 body.touch #radar{width:100px;height:100px;left:8px;top:8px}
 body.touch #menu{overflow:auto}
+#rotate{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:#000e;text-align:center;font-size:20px;z-index:10}
+@media (orientation:portrait){body.touch.game-active #rotate{display:flex}}
 </style>
 </head>
 <body>
@@ -49,6 +51,7 @@ body.touch #menu{overflow:auto}
   <p>1 Rifle · 2 Pistol · 3 Shotgun · Shift sprint · Space jump · M mute · Esc pause</p></div>
   <p id="best"></p>
 </div>
+<div id="rotate">Rotate your phone to landscape to play</div>
 <script data-lib="three r128">
 /**
  * @license
@@ -346,13 +349,36 @@ function setPlaying(v) {
   on = v;
   $('menu').style.display = v ? 'none' : 'flex';
   $('pad').style.display = v && touch ? 'block' : 'none';
+  document.body.classList.toggle('game-active', v && touch);
   if (!v) { keys = {}; fire = aim = false; move.x = move.y = 0; resetTouches(); }
 }
 $('menu').onclick = () => {
   ac = ac || new (window.AudioContext || window.webkitAudioContext)();
   ac.resume();
   if (hp <= 0) { reset(); $('msg').textContent = 'Click to start'; }
-  if (touch) { setPlaying(true); return; }
+  if (touch) {
+    const lockLandscape = () => {
+      const lock = screen.orientation && screen.orientation.lock;
+      if (lock) {
+        const result = lock.call(screen.orientation, 'landscape');
+        if (result && result.catch) result.catch(() => {});
+      }
+    };
+    const fullscreen = document.documentElement.requestFullscreen;
+    if (fullscreen) {
+      try {
+        const result = fullscreen.call(document.documentElement);
+        if (result && result.then) result.then(lockLandscape, lockLandscape);
+        else lockLandscape();
+      } catch (e) {
+        lockLandscape();
+      }
+    } else {
+      lockLandscape();
+    }
+    setPlaying(true);
+    return;
+  }
   const req = R.domElement.requestPointerLock();
   if (req && req.catch) req.catch(() => $('msg').textContent = 'Wait a second, then click again');
 };
