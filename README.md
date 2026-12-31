@@ -2,7 +2,11 @@
 
 A browser-based first-person tactical shooter built with HTML5, CSS, and JavaScript.
 
-🎮 **[Play the Live Game Here](https://github.io)**
+## How to Play
+1. Click on **`index.html`** in the file list above.
+2. Click the **Download raw file** icon (the downward arrow in the top-right corner of the code box).
+3. Double-click the downloaded `index.html` file on your computer to open and play it in any web browser (Chrome, Edge, Brave, etc.).
+
 
 ## Controls
 * **Move:** `W` `A` `S` `D` | **Sprint:** `Shift` | **Jump:** `Space`
